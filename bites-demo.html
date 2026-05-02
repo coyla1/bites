@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BITES — Брунч, Бэйгэл & Сайн Өглөө Улаанбаатарт</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #faf6f0;
+      --beige: #f2ebe0;
+      --warm-brown: #6b4c35;
+      --dark-brown: #3d2b1a;
+      --terracotta: #c4623a;
+      --terracotta-light: #e07a55;
+      --muted-gold: #c8a96e;
+      --text-dark: #2c1f14;
+      --text-mid: #5c4033;
+      --text-light: #9c8070;
+      --white: #ffffff;
+      --shadow-sm: 0 2px 12px rgba(60,35,15,0.08);
+      --shadow-md: 0 6px 30px rgba(60,35,15,0.13);
+      --shadow-lg: 0 16px 60px rgba(60,35,15,0.18);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(250,246,240,0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.7rem;
+      color: var(--white);
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      transition: color 0.4s;
+    }
+    nav.scrolled .nav-logo { color: var(--dark-brown); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.88);
+      transition: color 0.3s;
+    }
+    nav.scrolled .nav-links a { color: var(--text-mid); }
+    .nav-links a:hover { color: var(--terracotta) !important; }
+    .nav-cta {
+      background: var(--terracotta);
+      color: var(--white) !important;
+      padding: 9px 22px;
+      border-radius: 50px;
+      transition: background 0.3s, color 0.3s !important;
+    }
+    .nav-cta:hover { background: var(--dark-brown) !important; transform: scale(1.04); box-shadow: 0 8px 20px rgba(60,35,15,0.22); }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: background 0.4s;
+    }
+    nav.scrolled .hamburger span { background: var(--dark-brown); }
+
+    /* ── TOP STRIP ── */
+    .top-strip {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--terracotta-light);
+      z-index: 300;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-color: var(--dark-brown);
+      background-image:
+        radial-gradient(circle at 20% 28%, rgba(255,255,255,0.07) 1.5px, transparent 2px),
+        radial-gradient(circle at 78% 65%, rgba(255,255,255,0.05) 1.5px, transparent 2px),
+        linear-gradient(135deg, #2c1f14 0%, #4a2f1a 22%, #8B5E3C 52%, #C4623A 78%, #E07A55 100%);
+      background-size: 48px 48px, 64px 64px, 100% 100%;
+      background-position: 0 0, 24px 24px, 0 0;
+      transform: scale(1.04);
+      transition: transform 8s ease-out;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,0.035) 0,
+        rgba(255,255,255,0.035) 1px,
+        transparent 1px,
+        transparent 14px
+      );
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(30,15,5,0.55) 0%,
+        rgba(50,25,10,0.32) 50%,
+        rgba(70,35,15,0.58) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 24px;
+      max-width: 760px;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted-gold);
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.9s 0.2s forwards;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(5rem, 16vw, 10rem);
+      line-height: 0.9;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1s 0.4s forwards;
+    }
+    .hero-tagline {
+      margin-top: 20px;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 0.02em;
+      line-height: 1.6;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s 0.65s forwards;
+    }
+    .hero-divider {
+      width: 56px; height: 2px;
+      background: var(--muted-gold);
+      margin: 24px auto;
+      opacity: 0;
+      animation: fadeUp 1s 0.85s forwards;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s 1s forwards;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s;
+    }
+    .btn-primary {
+      background: var(--terracotta);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background: var(--terracotta-light);
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 12px 30px rgba(196,98,58,0.42);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.7);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: var(--white);
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 10px 25px rgba(255,255,255,0.12);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      z-index: 2;
+      animation: bounce 2.5s infinite;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
+    }
+
+    /* ── SECTIONS COMMON ── */
+    section { padding: 100px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--dark-brown);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-line {
+      width: 48px; height: 3px;
+      background: var(--terracotta);
+      border-radius: 2px;
+      margin-bottom: 32px;
+    }
+
+    /* fade-in on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .about-text p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--text-mid);
+      margin-bottom: 20px;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-image-wrap {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .about-image-wrap::before {
+      content: '';
+      position: absolute;
+      top: -16px; left: -16px;
+      right: 16px; bottom: 16px;
+      border: 3px solid var(--muted-gold);
+      border-radius: var(--radius);
+      z-index: -1;
+    }
+    .about-visual {
+      width: 100%;
+      aspect-ratio: 4/5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 28px;
+      color: var(--cream);
+      background-color: var(--warm-brown);
+      background-image:
+        radial-gradient(circle at 22% 24%, rgba(255,255,255,0.08) 1.5px, transparent 2px),
+        radial-gradient(circle at 75% 70%, rgba(255,255,255,0.06) 1.5px, transparent 2px),
+        linear-gradient(140deg, #6b4c35 0%, #8B5E3C 32%, #C4623A 70%, #E07A55 100%);
+      background-size: 40px 40px, 56px 56px, 100% 100%;
+      background-position: 0 0, 20px 20px, 0 0;
+      box-shadow: inset 0 0 80px rgba(0,0,0,0.18);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.6s ease;
+    }
+    .about-visual::before {
+      content: '';
+      position: absolute; inset: 18px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .about-image-wrap:hover .about-visual { transform: scale(1.02); }
+    .av-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--muted-gold);
+      margin-bottom: 18px;
+    }
+    .av-mark {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(3.5rem, 9vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      text-shadow: 0 6px 30px rgba(0,0,0,0.28);
+    }
+    .av-divider {
+      width: 56px; height: 2px;
+      background: var(--muted-gold);
+      margin: 22px 0;
+    }
+    .av-tag {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.86);
+      max-width: 240px;
+      line-height: 1.5;
+    }
+    .av-est {
+      margin-top: 26px;
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      color: rgba(255,255,255,0.55);
+    }
+    .about-badge {
+      position: absolute;
+      bottom: 24px; left: 24px;
+      background: var(--dark-brown);
+      color: var(--white);
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+    .about-badge strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--muted-gold);
+    }
+
+    /* ── MENU ── */
+    #menu { background: var(--beige); }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .menu-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--terracotta), var(--muted-gold));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .menu-card:hover::before { transform: scaleX(1); }
+    .menu-emoji { font-size: 2rem; margin-bottom: 14px; display: block; }
+    .menu-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--dark-brown);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .menu-desc {
+      font-size: 0.83rem;
+      color: var(--text-light);
+      line-height: 1.6;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .menu-footer { display: flex; align-items: center; justify-content: space-between; }
+    .menu-price {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--terracotta);
+    }
+    .menu-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--beige);
+      color: var(--text-light);
+      padding: 4px 10px;
+      border-radius: 50px;
+    }
+    .menu-card { display: flex; flex-direction: column; }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--white); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 16px;
+      margin-top: 48px;
+    }
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+    .gallery-item:first-child {
+      grid-column: 1 / 3;
+      grid-row: 1 / 2;
+    }
+    .gallery-tile {
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:first-child .gallery-tile { min-height: 360px; }
+    .gallery-tile-emoji {
+      font-size: 3.6rem;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 6px 18px rgba(0,0,0,0.22));
+      transition: transform 0.45s ease;
+    }
+    .gallery-item:first-child .gallery-tile-emoji { font-size: 5rem; }
+    .gallery-tile-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      color: rgba(255,255,255,0.96);
+    }
+    .gallery-item:first-child .gallery-tile-name { font-size: 1.4rem; }
+    .gallery-tile-sub {
+      margin-top: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+    .gallery-tile::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 55%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      pointer-events: none;
+    }
+    .gallery-item:hover .gallery-tile { transform: scale(1.04); }
+    .gallery-item:hover .gallery-tile::before { opacity: 1; }
+    .gallery-item:hover .gallery-tile-emoji { transform: scale(1.12) rotate(-4deg); }
+
+    /* 6 distinct tile color treatments */
+    .gt-1 { background: linear-gradient(135deg, #6b4c35 0%, #8B5E3C 100%); }
+    .gt-2 { background: linear-gradient(135deg, #C4623A 0%, #E07A55 100%); }
+    .gt-3 { background: linear-gradient(135deg, #3d2b1a 0%, #6b4c35 100%); }
+    .gt-4 { background: linear-gradient(135deg, #c8a96e 0%, #b08e54 100%); }
+    .gt-5 { background: linear-gradient(135deg, #8B5E3C 0%, #c8a96e 100%); }
+    .gt-6 { background: linear-gradient(135deg, #E07A55 0%, #c8a96e 100%); }
+
+    /* ── PHOTO OVERLAY (real images on top of designed gradients) ── */
+    .tile-photo, .av-photo {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover .tile-photo { transform: scale(1.06); }
+    .about-image-wrap:hover .av-photo { transform: scale(1.04); }
+    .gallery-tile > *:not(.tile-photo),
+    .about-visual > *:not(.av-photo) {
+      position: relative;
+      z-index: 3;
+    }
+    .gallery-tile-name, .gallery-tile-sub, .gallery-tile-emoji,
+    .av-mark, .av-tag, .av-est, .av-eyebrow, .av-divider {
+      text-shadow: 0 2px 14px rgba(0,0,0,0.55);
+    }
+    /* Dark bottom overlay only when a photo is loaded */
+    .gallery-tile:has(.tile-photo)::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(20,12,5,0.7) 0%, rgba(20,12,5,0.2) 45%, rgba(20,12,5,0.3) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .about-visual:has(.av-photo)::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(20,12,5,0.35) 0%, rgba(20,12,5,0.65) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(30,15,5,0.5) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      pointer-events: none;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    /* ── HOURS & LOCATION ── */
+    #location { background: var(--dark-brown); }
+    #location .section-title { color: var(--white); }
+    #location .section-label { color: var(--muted-gold); }
+    #location .section-line { background: var(--muted-gold); }
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .hours-list { list-style: none; }
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.95rem;
+    }
+    .hours-list li:last-child { border-bottom: none; }
+    .hours-day { color: rgba(255,255,255,0.65); font-weight: 400; }
+    .hours-time { color: var(--white); font-weight: 500; }
+    .hours-time.closed { color: var(--muted-gold); }
+    .location-info { display: flex; flex-direction: column; gap: 28px; }
+    .info-block { display: flex; gap: 16px; align-items: flex-start; }
+    .info-icon {
+      width: 42px; height: 42px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .info-text p { color: rgba(255,255,255,0.65); font-size: 0.85rem; line-height: 1.6; }
+    .info-text strong { color: var(--white); font-size: 0.95rem; display: block; margin-bottom: 2px; }
+    .info-text a { color: var(--muted-gold); text-decoration: none; font-weight: 500; }
+    .info-text a:hover { text-decoration: underline; }
+    .directions-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--terracotta);
+      color: var(--white);
+      padding: 13px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 8px;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .directions-btn:hover {
+      background: var(--terracotta-light);
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 12px 28px rgba(196,98,58,0.32);
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--cream); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 72px;
+      align-items: start;
+    }
+    .contact-left p {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+    .contact-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--dark-brown);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .contact-phone:hover { color: var(--terracotta); }
+    .contact-phone .phone-icon {
+      width: 44px; height: 44px;
+      background: var(--terracotta);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid var(--beige);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      transition: border-color 0.3s, box-shadow 0.3s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 4px rgba(196,98,58,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .btn-submit {
+      background: var(--dark-brown);
+      color: var(--white);
+      border: none;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .btn-submit:hover {
+      background: var(--terracotta);
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 12px 30px rgba(196,98,58,0.32);
+    }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 32px;
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 2px solid var(--muted-gold);
+    }
+    .form-success h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--dark-brown);
+      margin-bottom: 8px;
+    }
+    .form-success p { color: var(--text-light); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text-dark);
+      padding: 64px 24px 44px;
+      text-align: center;
+      border-top: 4px solid var(--terracotta);
+    }
+    .footer-inner { max-width: 600px; margin: 0 auto; }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 2.4rem;
+      color: var(--white);
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .footer-tagline {
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 28px;
+      letter-spacing: 0.04em;
+    }
+    .social-links {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+    .social-link {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.7);
+      transition: background 0.3s, color 0.3s, transform 0.3s;
+    }
+    .social-link:hover {
+      background: var(--terracotta);
+      color: var(--white);
+      transform: translateY(-3px);
+    }
+    .footer-divider {
+      width: 40px; height: 1px;
+      background: rgba(255,255,255,0.15);
+      margin: 0 auto 24px;
+    }
+    .footer-copy {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+      line-height: 1.8;
+    }
+    .footer-craft {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.2);
+      margin-top: 6px;
+    }
+    .footer-craft span { color: var(--terracotta); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-8px); }
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--cream); padding: 20px 24px 28px; gap: 16px; box-shadow: var(--shadow-md); }
+      .nav-links.open { display: flex; }
+      .nav-links a { color: var(--text-mid) !important; font-size: 1rem; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-image-wrap { order: -1; }
+      .about-image-wrap::before { display: none; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item:first-child { grid-column: 1 / -1; }
+      .location-grid { grid-template-columns: 1fr; gap: 48px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      section { padding: 72px 24px; }
+    }
+    @media (max-width: 560px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:first-child { grid-column: 1; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .btn { width: 100%; max-width: 280px; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-strip"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">BITES</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about">Бидний тухай</a></li>
+    <li><a href="#menu">Цэс</a></li>
+    <li><a href="#gallery">Зургийн цомог</a></li>
+    <li><a href="#location">Цагийн хуваарь</a></li>
+    <li><a href="#contact" class="nav-cta">Холбоо барих</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" id="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">&#9733; Улаанбаатарын хамгийн дуртай брунч газар &#9733;</div>
+    <h1 class="hero-title">BITES</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">Брунч, Бэйгэл & Сайн Өглөө Улаанбаатарт</p>
+    <div class="hero-buttons">
+      <a href="#menu" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        Цэс үзэх
+      </a>
+      <a href="#location" class="btn btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Байршил харах
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Доош</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="section-label">Бидний түүх</p>
+        <h2 class="section-title">УБ-ын зүрхэнд байрлах дулаан булан</h2>
+        <div class="section-line"></div>
+        <p>BITES энгийн нэгэн санаанаас төрсөн — өглөө бүр онцгой байх ёстой. Улаанбаатарын төвд, Самбуугийн гудамжинд нутагласан бид хотын хэмнэлийг удаашруулж, шинэхэн бэйгэл, алтан шарсан панкейк, халуун дотноор хийсэн кофегоор дүүрэн амралтын нэгэн булан бүтээхийг зорьсон. Анхны аяганаас эхлэн, зочин бүрийг байнгын зочин мэт мэдрүүлэхийг хүссэн.</p>
+        <p>Манай гал тогоо жижиг, баг нягт нямбай, өглөө бүр шинэхэн бэлтгэсэн хоол л ширээнд гардаг. Ганцаараа өглөөний цай уухаар ирсэн ч, найз нөхөдтэйгөө амралтын өдрийн брунч хийхээр ирсэн ч — BITES бол Улаанбаатарт хоол нь үнэн зөв, уур амьсгал нь дулаан, сайн өглөө үргэлж хүлээж байдаг ховор нэгэн газар.</p>
+      </div>
+      <div class="about-image-wrap reveal reveal-delay-2">
+        <div class="about-visual" aria-label="BITES brunch cafe">
+          <img class="av-photo" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80&auto=format&fit=crop" alt="BITES cafe interior" loading="lazy" onerror="this.remove()" />
+          <div class="av-eyebrow">★ Brunch · Bagels · Coffee ★</div>
+          <div class="av-mark">BITES</div>
+          <div class="av-divider"></div>
+          <div class="av-tag">"Сайн өглөө<br>энд эхэлдэг"</div>
+          <div class="av-est">EST. 2019 · ULAANBAATAR</div>
+        </div>
+        <div class="about-badge">
+          <strong>2019 оноос</strong>
+          Улаанбаатарын брунч газар
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">Бидний санал болгох зүйлс</p>
+      <h2 class="section-title">Удаан өглөөнд зориулсан цэс</h2>
+      <div class="section-line"></div>
+      <p style="color:var(--text-light);max-width:520px;line-height:1.7;margin-bottom:0;">Шинэхэн орц, тод амт, гэрэл зургийн дуртай тавагнууд — энэ л бол BITES.</p>
+    </div>
+    <div class="menu-grid">
+
+      <div class="menu-card reveal reveal-delay-1">
+        <span class="menu-emoji">🥯</span>
+        <div class="menu-name">Базилик Крем Чийз Бэйгэл</div>
+        <div class="menu-desc">Шинэхэн жигнэсэн бэйгэл дээр базилик крем чийз, чери лооль, чидун тосыг нэмсэн. Хөнгөн, эвхэлдэж баймааргүй амттай.</div>
+        <div class="menu-footer">
+          <span class="menu-price">₮14,500</span>
+          <span class="menu-tag">Бэйгэл</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal reveal-delay-2">
+        <span class="menu-emoji">🐟</span>
+        <div class="menu-name">Утсан Загасны Бэйгэл</div>
+        <div class="menu-desc">Норвегийн утсан лосось, дилл крем чийз, каперс, нимгэн хязаалан, өргөст хэмх зэргийг шарсан кунжут бэйгэл дээр давхарласан.</div>
+        <div class="menu-footer">
+          <span class="menu-price">₮19,000</span>
+          <span class="menu-tag">Бэйгэл</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal reveal-delay-3">
+        <span class="menu-emoji">🍳</span>
+        <div class="menu-name">Сонгодог Өглөөний Бэйгэл</div>
+        <div class="menu-desc">Хутгасан өндөг, баргасан бэйкон, хайлсан чеддер, халуун соус зэргийг шарсан бэйгэл дээр тавьсан. Өглөөний сонгодог амт.</div>
+        <div class="menu-footer">
+          <span class="menu-price">₮16,000</span>
+          <span class="menu-tag">Бэйгэл</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal reveal-delay-1">
+        <span class="menu-emoji">🥞</span>
+        <div class="menu-name">Алим Банана Карамель Панкейк</div>
+        <div class="menu-desc">Зөөлөн исгэлэн панкейк дээр шарсан алимны зүсэм, шинэ банана, гэрийн карамель соусаар чимэглэсэн.</div>
+        <div class="menu-footer">
+          <span class="menu-price">₮17,500</span>
+          <span class="menu-tag">Панкейк</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal reveal-delay-2">
+        <span class="menu-emoji">🍗</span>
+        <div class="menu-name">Тахианы Панкейк</div>
+        <div class="menu-desc">Гоймонтой уулзсан амтлаг — баргасан тахианы зүсэм, зөгийн бал горчицын соус, исгэлэн халапеньо зэргийг зөөлөн панкейк дээр давхарласан.</div>
+        <div class="menu-footer">
+          <span class="menu-price">₮21,000</span>
+          <span class="menu-tag">Панкейк</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal reveal-delay-3">
+        <span class="menu-emoji">🍽️</span>
+        <div class="menu-name">Бүрэн Англи Өглөөний Хоол</div>
+        <div class="menu-desc">Хоёр шарсан өндөг, шарсан чанасан мах, шошны буурцаг, шарсан мөөг, шарсан лооль, хрустэй талх. Өглөөний бүрэн баяр.</div>
+        <div class="menu-footer">
+          <span class="menu-price">₮24,500</span>
+          <span class="menu-tag">Хоол</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal reveal-delay-1">
+        <span class="menu-emoji">☕</span>
+        <div class="menu-name">Мөстэй Карамель Латте</div>
+        <div class="menu-desc">Давхар эспрессо, мөс, бүтэн сүү, гэрийн карамель сироп. Зөөлөн, хүйтэн, УБ-ын дулаан үдтэй зохицсон тэнцвэртэй амт.</div>
+        <div class="menu-footer">
+          <span class="menu-price">₮13,000</span>
+          <span class="menu-tag">Ундаа</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal reveal-delay-2">
+        <span class="menu-emoji">🍋</span>
+        <div class="menu-name">Пасшн Фрут Лимонад</div>
+        <div class="menu-desc">Шинэхэн шахсан нимбэг, пасшн фрутын пюре, зөгийн бал, шимтгэлт усыг холисон. Гэрэлтэй, тропикаль, сэргэлэн амттай.</div>
+        <div class="menu-footer">
+          <span class="menu-price">₮12,000</span>
+          <span class="menu-tag">Ундаа</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal reveal-delay-3">
+        <span class="menu-emoji">🧊</span>
+        <div class="menu-name">Өдрийн Мөстэй Цай</div>
+        <div class="menu-desc">Тогооч өдөр бүр гараараа чанасан мөстэй цайны эргэлт — өнөөдөр юу байгааг зөөгчөөсөө асуугаарай. Үргэлж улирлын, үргэлж гэрийн, үргэлж сайхан.</div>
+        <div class="menu-footer">
+          <span class="menu-price">₮11,500</span>
+          <span class="menu-tag">Ундаа</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;max-width:520px;margin:0 auto 0;">
+      <p class="section-label">Зургийн цомог</p>
+      <h2 class="section-title">Таваг бүр өөрийн түүхтэй</h2>
+      <div class="section-line" style="margin:16px auto 0;"></div>
+    </div>
+    <div class="gallery-grid" style="margin-top:48px;">
+      <div class="gallery-item reveal">
+        <div class="gallery-tile gt-1">
+          <img class="tile-photo" src="https://images.unsplash.com/photo-1592151450-6a28ff8a6c9c?w=1000&q=80&auto=format&fit=crop" alt="Шинэхэн бэйгэл" loading="lazy" onerror="this.remove()" />
+          <span class="gallery-tile-emoji">🥯</span>
+          <div class="gallery-tile-name">Шинэхэн бэйгэл</div>
+          <div class="gallery-tile-sub">Өглөөний онцлох</div>
+        </div>
+        <div class="gallery-overlay"></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-1">
+        <div class="gallery-tile gt-2">
+          <img class="tile-photo" src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80&auto=format&fit=crop" alt="Алтан панкейк" loading="lazy" onerror="this.remove()" />
+          <span class="gallery-tile-emoji">🥞</span>
+          <div class="gallery-tile-name">Алтан панкейк</div>
+          <div class="gallery-tile-sub">Карамель · Жимс</div>
+        </div>
+        <div class="gallery-overlay"></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-2">
+        <div class="gallery-tile gt-3">
+          <img class="tile-photo" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80&auto=format&fit=crop" alt="Гар хийцийн кофе" loading="lazy" onerror="this.remove()" />
+          <span class="gallery-tile-emoji">☕</span>
+          <div class="gallery-tile-name">Гар хийцийн кофе</div>
+          <div class="gallery-tile-sub">Латте · Эспрессо</div>
+        </div>
+        <div class="gallery-overlay"></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-1">
+        <div class="gallery-tile gt-4">
+          <img class="tile-photo" src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=600&q=80&auto=format&fit=crop" alt="Эгг Бенедикт" loading="lazy" onerror="this.remove()" />
+          <span class="gallery-tile-emoji">🍳</span>
+          <div class="gallery-tile-name">Эгг Бенедикт</div>
+          <div class="gallery-tile-sub">Брунч · Сонгодог</div>
+        </div>
+        <div class="gallery-overlay"></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-2">
+        <div class="gallery-tile gt-5">
+          <img class="tile-photo" src="https://images.unsplash.com/photo-1588137378633-dea1336ce1e2?w=600&q=80&auto=format&fit=crop" alt="Авокадо тост" loading="lazy" onerror="this.remove()" />
+          <span class="gallery-tile-emoji">🥑</span>
+          <div class="gallery-tile-name">Авокадо тост</div>
+          <div class="gallery-tile-sub">Шинэ · Эрүүл</div>
+        </div>
+        <div class="gallery-overlay"></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-3">
+        <div class="gallery-tile gt-6">
+          <img class="tile-photo" src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=600&q=80&auto=format&fit=crop" alt="Франц тост" loading="lazy" onerror="this.remove()" />
+          <span class="gallery-tile-emoji">🍞</span>
+          <div class="gallery-tile-name">Франц тост</div>
+          <div class="gallery-tile-sub">Зөгийн бал · Сүү</div>
+        </div>
+        <div class="gallery-overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS & LOCATION -->
+<section id="location">
+  <div class="section-inner">
+    <div class="location-grid">
+      <div class="reveal">
+        <p class="section-label">Ажлын цаг</p>
+        <h2 class="section-title" style="color:var(--white);">Хэрэгтэй үед<br>бид энд байна</h2>
+        <div class="section-line" style="background:var(--muted-gold);margin-bottom:32px;"></div>
+        <ul class="hours-list">
+          <li>
+            <span class="hours-day">Даваа</span>
+            <span class="hours-time">08:00 – 22:00</span>
+          </li>
+          <li>
+            <span class="hours-day">Мягмар</span>
+            <span class="hours-time">08:00 – 22:00</span>
+          </li>
+          <li>
+            <span class="hours-day">Лхагва</span>
+            <span class="hours-time">08:00 – 22:00</span>
+          </li>
+          <li>
+            <span class="hours-day">Пүрэв</span>
+            <span class="hours-time">08:00 – 22:00</span>
+          </li>
+          <li>
+            <span class="hours-day">Баасан</span>
+            <span class="hours-time">08:00 – 22:00</span>
+          </li>
+          <li>
+            <span class="hours-day">Бямба</span>
+            <span class="hours-time">08:00 – 22:00</span>
+          </li>
+          <li>
+            <span class="hours-day">Ням</span>
+            <span class="hours-time closed">11:00 – 16:00</span>
+          </li>
+        </ul>
+      </div>
+      <div class="location-info reveal reveal-delay-2">
+        <p class="section-label">Байршил</p>
+        <h2 class="section-title" style="color:var(--white);margin-bottom:32px;">BITES-д тавтай морил</h2>
+
+        <div class="info-block">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <strong>Хаяг</strong>
+            <p>Самбуугийн гудамж, СБД-6 хороо<br>Улаанбаатар 14201, Монгол</p>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <strong>Утас</strong>
+            <p><a href="tel:+97689383930">+976 8938 3930</a></p>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-icon">📱</div>
+          <div class="info-text">
+            <strong>Сошиал медиа</strong>
+            <p>Өдөр тутмын тусгай санал, мэдээлэл авахын тулд <a href="#">Instagram</a> &amp; <a href="#">Facebook</a>-д дагаарай</p>
+          </div>
+        </div>
+
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Sambuu+St+SBD-6+khoroo+Ulaanbaatar+14201+Mongolia"
+          target="_blank"
+          rel="noopener"
+          class="directions-btn"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+          Чиглэл авах
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="section-label">Холбоо барих</p>
+        <h2 class="section-title">Сайн уу,<br>таны захиасыг хүлээж байна</h2>
+        <div class="section-line"></div>
+        <p>Цэсийн талаар асуух зүйл байна уу, захиалга хийхийг хүсэж байна уу, эсвэл зүгээр л мэндлэхийг хүсэж байна уу? Бид таны хариуг хүлээж байна. Ажлын цагт дурын үед мессеж илгээх эсвэл утасдаарай.</p>
+        <a href="tel:+97689383930" class="contact-phone">
+          <div class="phone-icon">📞</div>
+          +976 8938 3930
+        </a>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <form id="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Таны нэр</label>
+              <input type="text" id="name" name="name" placeholder="Бат-Эрдэнэ" required />
+            </div>
+            <div class="form-group">
+              <label for="email">И-мэйл хаяг</label>
+              <input type="email" id="email" name="email" placeholder="hello@example.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Захиас</label>
+            <textarea id="message" name="message" placeholder="Бидэнд юу хэлмээр байна вэ…" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Захиас илгээх →</button>
+        </form>
+        <div class="form-success" id="form-success">
+          <div style="font-size:2.5rem;margin-bottom:12px;">☕</div>
+          <h3>Захиас хүлээн авлаа!</h3>
+          <p>Холбоо барьсанд баярлалаа. Нэг ажлын өдрийн дотор хариу өгнө.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">BITES</div>
+    <div class="footer-tagline">Брунч, Бэйгэл & Сайн Өглөө Улаанбаатарт</div>
+    <div class="social-links">
+      <a href="#" class="social-link" aria-label="Facebook">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </a>
+      <a href="#" class="social-link" aria-label="Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="#" class="social-link" aria-label="Google Maps">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      </a>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-copy">
+      &copy; 2024 BITES Ресторан. Бүх эрх хуулиар хамгаалагдсан.<br>
+      Самбуугийн гудамж, СБД-6 хороо, Улаанбаатар 14201, Монгол
+    </div>
+    <div class="footer-craft">Халуун дотноор хийсэн <span>&#9829;</span> сайн кофетой</div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Hamburger menu
+  function toggleMenu() {
+    document.getElementById('nav-links').classList.toggle('open');
+  }
+  document.querySelectorAll('#nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('nav-links').classList.remove('open');
+    });
+  });
+
+  // Hero bg parallax
+  const heroBg = document.getElementById('hero-bg');
+  setTimeout(() => heroBg.classList.add('loaded'), 100);
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y < window.innerHeight) {
+      heroBg.style.transform = `scale(1) translateY(${y * 0.3}px)`;
+    }
+  }, { passive: true });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Contact form
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+</script>
+
+<script>
+/* ── Hero photo swap-in: CSS gradient stays as fallback if Unsplash fails ── */
+(function () {
+  var heroBg = document.querySelector('.hero-bg');
+  if (!heroBg) return;
+  var url = 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=1600&q=80&auto=format&fit=crop';
+  var t = new Image();
+  t.onload = function () {
+    heroBg.style.backgroundImage =
+      "linear-gradient(160deg, rgba(30,15,5,0.4) 0%, rgba(50,25,10,0.25) 50%, rgba(70,35,15,0.4) 100%), " +
+      "url('" + url + "')";
+    heroBg.style.backgroundSize = '100% 100%, cover';
+    heroBg.style.backgroundPosition = '0 0, center';
+  };
+  t.src = url;
+})();
+</script>
+</body>
+</html>
